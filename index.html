@@ -56,6 +56,10 @@ a:hover{color:#352D2D}
 .dep-avatar{width:40px;height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#EBD3D1;color:#A2646A;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1}
 .dep-badge{transition:border-color .4s ease,box-shadow .4s ease}
 .dep-badge:hover{border-color:rgba(162,100,106,.5);box-shadow:0 18px 40px -22px rgba(53,45,45,.3);color:#352D2D}
+.wa-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 10px 26px -6px rgba(20,90,50,.55);animation:amFade .5s ease both}
+.wa-float:hover,.wa-float:active{color:#fff;background:#1EBE5A}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #25D366;opacity:0;animation:waPulse 2s ease-out infinite;pointer-events:none}
+@keyframes waPulse{0%{transform:scale(1);opacity:.8}75%,100%{transform:scale(1.6);opacity:0}}
 .pay-ico{border:1px solid rgba(162,100,106,.45);color:#A2646A}
 .pay-item:hover .pay-ico{background:#A2646A;border-color:#A2646A;color:#FAF6F3;transform:translateY(-6px)}
 @media (prefers-reduced-motion:reduce){.dep-row{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.dep-track{animation:none!important}}
@@ -596,14 +600,14 @@ a:hover{color:#352D2D}
       </div>
     </div>
 
-    <div role="region" aria-roledescription="galeria" aria-label="Ambientes do Ateliê Moema" tabindex="0" onKeyDown="{{ galKey }}" style="margin-top:clamp(48px,5.4vw,80px);display:flex;flex-direction:{{ galDir }};gap:{{ galGap }};height:{{ galH }};animation:amRise linear both;animation-timeline:view();animation-range:entry 0% entry 40%">
+    <div role="region" aria-roledescription="galeria" aria-label="Ambientes do Ateliê Moema" tabindex="0" onKeyDown="{{ galKey }}" style="margin-top:clamp(48px,5.4vw,80px);display:{{ galDisp }};grid-template-columns:repeat(2,minmax(0,1fr));flex-direction:row;gap:{{ galGap }};height:{{ galH }};animation:amRise linear both;animation-timeline:view();animation-range:entry 0% entry 40%">
       <sc-for list="{{ galPanels }}" as="p" hint-placeholder-count="5">
-        <button type="button" onClick="{{ p.go }}" onMouseEnter="{{ p.go }}" aria-label="{{ p.aria }}" aria-current="{{ p.current }}" style="position:relative;display:block;min-width:0;min-height:0;padding:0;border:0;overflow:hidden;cursor:pointer;text-align:left;background:#EAE0DA;flex:{{ p.flex }};transition:flex .9s cubic-bezier(.2,.7,.1,1)">
+        <button type="button" onClick="{{ p.go }}" onMouseEnter="{{ p.go }}" aria-label="{{ p.aria }}" aria-current="{{ p.current }}" style="position:relative;display:block;min-width:0;min-height:0;padding:0;border:0;overflow:hidden;cursor:pointer;text-align:left;background:#EAE0DA;aspect-ratio:{{ p.ratio }};flex:{{ p.flex }};transition:flex .9s cubic-bezier(.2,.7,.1,1)">
           <img src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ p.pos }};transform:{{ p.scale }};filter:{{ p.filter }};transition:transform 1.4s cubic-bezier(.2,.7,.1,1),filter .9s ease">
           <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,45,45,0) 55%,rgba(53,45,45,.55) 100%);opacity:{{ p.shade }};transition:opacity .9s ease"></span>
-          <span aria-hidden="true" style="position:absolute;left:clamp(14px,1.6vw,24px);right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);display:flex;align-items:center;gap:12px;color:#FAF6F3;font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.22em;white-space:nowrap;opacity:{{ p.capO }};transform:{{ p.capT }};transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.7,.1,1) .25s">
+          <span aria-hidden="true" style="position:absolute;left:clamp(14px,1.6vw,24px);right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);display:flex;flex-direction:{{ galCapDir }};align-items:{{ galCapAlign }};gap:{{ galCapGap }};color:#FAF6F3;font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:{{ galCapLs }};white-space:nowrap;opacity:{{ p.capO }};transform:{{ p.capT }};transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.7,.1,1) .25s">
             <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;letter-spacing:0;color:#EBC9C6">{{ p.num }}</span>
-            <span style="display:block;width:28px;height:1px;background:rgba(250,246,243,.6)"></span>{{ p.name }}
+            <span style="display:{{ galCapLine }};width:28px;height:1px;background:rgba(250,246,243,.6)"></span>{{ p.name }}
           </span>
         </button>
       </sc-for>
@@ -891,6 +895,12 @@ a:hover{color:#352D2D}
     </div>
   </div>
 </footer>
+
+<sc-if value="{{ waFloat }}" hint-placeholder-val="{{ false }}">
+  <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp (abre em nova aba)" class="wa-float">
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg>
+  </a>
+</sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;heroImage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;assets/hero-principal.webp.jpg&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fotografia&quot;},&quot;heroImagePosition&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;50% 30%&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fotografia&quot;},&quot;showBadge&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Composição&quot;},&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5511944872022&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conversão&quot;}}">
 const NAV = [['inicio','Início'],['atelie','O Ateliê'],['tratamentos','Tratamentos'],['tecnologia','Tecnologia'],['invisalign','Invisalign®'],['resultados','Resultados'],['contato','Contato'],['blog','Blog',null]];
@@ -1151,22 +1161,26 @@ class Component extends DCLogic {
     document.body.style.overflow = '';
     const el = this.lastFocus; if (el && el.focus) setTimeout(() => el.focus({ preventScroll: true }), 30);
   }
-  galVals(stack, small) {
+  galVals(stack) {
+    // Mobile: four photos in an even 2x2 grid (no accordion). Desktop: all five, expanding on hover.
+    const items = stack ? GALLERY.filter(([name]) => name !== 'DETALHES') : GALLERY;
     const N = GALLERY.length, i = this.state.galI || 0;
     const go = n => this.setState({ galI: ((n % N) + N) % N });
     return {
-      galPanels: GALLERY.map(([name, file, pos], k) => {
-        const on = k === i;
+      galPanels: items.map(([name, file, pos], k) => {
+        const on = stack || k === i;
         return { name, src: 'assets/' + file, pos, num: String(k + 1).padStart(2, '0'),
-          alt: 'Ateliê Moema — ' + name.toLowerCase(), aria: 'Ver ambiente: ' + name.toLowerCase(), current: on ? 'true' : undefined,
-          flex: on ? (stack ? '2.4 1 0%' : '4.2 1 0%') : '1 1 0%', scale: on ? 'scale(1)' : 'scale(1.08)',
+          alt: 'Ateliê Moema — ' + name.toLowerCase(), aria: 'Ver ambiente: ' + name.toLowerCase(), current: !stack && on ? 'true' : undefined,
+          flex: on ? '4.2 1 0%' : '1 1 0%', ratio: stack ? '3 / 4' : 'auto', scale: on ? 'scale(1)' : 'scale(1.08)',
           filter: on ? 'none' : 'saturate(.8) brightness(1.04)', shade: on ? 1 : 0,
-          capO: on ? 1 : 0, capT: on ? 'none' : 'translateY(10px)', go: () => { if (this.state.galI !== k) go(k); } };
+          capO: on ? 1 : 0, capT: on ? 'none' : 'translateY(10px)', go: () => { if (!stack && this.state.galI !== k) go(k); } };
       }),
-      galKey: e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); } },
-      galDir: stack ? 'column' : 'row',
-      galH: stack ? (small ? '560px' : '620px') : 'clamp(480px,42vw,600px)',
+      galKey: e => { if (stack) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); } },
+      galDisp: stack ? 'grid' : 'flex',
+      galH: stack ? 'auto' : 'clamp(480px,42vw,600px)',
       galGap: stack ? '8px' : 'clamp(8px,.9vw,14px)',
+      galCapDir: stack ? 'column' : 'row', galCapAlign: stack ? 'flex-start' : 'center',
+      galCapGap: stack ? '2px' : '12px', galCapLs: stack ? '.14em' : '.22em', galCapLine: stack ? 'none' : 'block',
       galTopPad: 'clamp(56px,6vw,96px)'
     };
   }
@@ -1277,7 +1291,7 @@ class Component extends DCLogic {
     return {
       ...this.carousel(stack, small),
       ...this.casesVals(stack, small),
-      ...this.galVals(stack, small),
+      ...this.galVals(stack),
       ...this.anVals(stack, small),
       mapsUrl: 'https://www.google.com/maps?cid=3063994899347616185',
       waDisplay: (() => { const d = String(this.props.whatsappNumber ?? '5511944872022').replace(/\D/g, '').replace(/^55/, ''); return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d; })(),
@@ -1285,7 +1299,7 @@ class Component extends DCLogic {
       ctCols: stack ? 'minmax(0,1fr)' : 'minmax(0,7fr) minmax(0,5fr)',
       ctInfoCols: small ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)',
       ctMapMinH: stack ? '360px' : '480px',
-      ftPad: stack ? '64px clamp(20px,6vw,48px) calc(32px + env(safe-area-inset-bottom))' : '88px clamp(20px,4vw,56px) 36px',
+      ftPad: stack ? '64px clamp(20px,6vw,48px) calc(104px + env(safe-area-inset-bottom))' : '88px clamp(20px,4vw,56px) 36px',
       payCols: stack ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
       payHeadCols: stack ? 'minmax(0,1fr)' : 'minmax(0,7fr) minmax(0,5fr)', payHeadGap: stack ? '28px' : 'clamp(40px,6vw,96px)',
       payBL: stack ? '0' : '1px solid rgba(106,91,88,.22)', payBT: stack ? '1px solid rgba(106,91,88,.22)' : '0',
@@ -1388,7 +1402,7 @@ class Component extends DCLogic {
       bar1: menu ? 'translateY(4px) rotate(45deg)' : 'none',
       bar2: menu ? 'translateY(-4px) rotate(-45deg)' : 'none',
       menuOpacity: menu ? 1 : 0, menuVis: menu ? 'visible' : 'hidden', menuFootOpacity: menu ? 1 : 0,
-      waHeader: this.wa('header'), waHero: this.wa('hero'),
+      waHeader: this.wa('header'), waHero: this.wa('hero'), waFloat: stack && !menu,
       ctaIn: () => this.setState({ cta: true }), ctaOut: () => this.setState({ cta: false }),
       arrowA: cta ? 'translateX(140%)' : 'none', arrowB: cta ? 'none' : 'translateX(-140%)',
       ctaW: small ? '100%' : 'auto',
