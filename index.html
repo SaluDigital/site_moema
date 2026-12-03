@@ -707,7 +707,6 @@ a:hover{color:#352D2D}
         <div style="border-bottom:1px solid rgba(106,91,88,.22);animation:amRise linear both;animation-timeline:view();animation-range:entry 0% entry 60%">
           <h3 style="margin:0">
             <button type="button" id="{{ q.btnId }}" aria-expanded="{{ q.expanded }}" aria-controls="{{ q.panelId }}" onClick="{{ q.toggle }}" style="width:100%;display:grid;grid-template-columns:{{ faqRowCols }};align-items:center;gap:16px;padding:clamp(14px,1.4vw,18px) 0;background:none;border:0;cursor:pointer;text-align:left" style-hover="color:#A2646A">
-              <span style="font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.16em;color:#A2646A">{{ q.num }}</span>
               <span style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(23px,2.1vw,30px);line-height:1.2;color:{{ q.color }};transition:color .35s ease">{{ q.q }}</span>
               <span aria-hidden="true" style="position:relative;width:40px;height:40px;border:1px solid {{ q.iconBorder }};border-radius:50%;background:{{ q.iconBg }};transition:background-color .4s ease,border-color .4s ease">
                 <span style="position:absolute;left:50%;top:50%;width:12px;height:1px;margin:-0.5px 0 0 -6px;background:{{ q.iconColor }};transition:background-color .4s ease"></span>
@@ -882,7 +881,7 @@ a:hover{color:#352D2D}
       <div style="display:flex;flex-direction:column;gap:10px;align-items:{{ ftAlign }};text-align:{{ ftText }};font-family:Manrope,sans-serif;font-size:13px;line-height:1.7;color:#D9CCC6">
         <p style="margin:0 0 6px;font-family:'Dancing Script',cursive;font-weight:400;font-size:30px;line-height:1.1;color:#FAF6F3">Contato</p>
         <a href="https://www.instagram.com/dra.elisdrocha/" target="_blank" rel="noopener noreferrer" style="color:#D9CCC6;display:inline-flex;align-items:center;min-height:36px" style-hover="color:#FAF6F3">Instagram — @dra.elisdrocha</a>
-        <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" style="color:#D9CCC6;display:inline-flex;align-items:center;min-height:36px" style-hover="color:#FAF6F3">Tel: {{ waDisplay }}</a>
+        <a href="{{ telHref }}" style="color:#D9CCC6;display:inline-flex;align-items:center;min-height:36px" style-hover="color:#FAF6F3">Tel:&nbsp;{{ waDisplay }}</a>
       </div>
     </div>
     <div style="margin-top:clamp(48px,5vw,72px);padding-top:24px;border-top:1px solid rgba(250,246,243,.14);display:flex;flex-wrap:wrap;justify-content:{{ ftJustify }};text-align:{{ ftText }};gap:12px 32px;font-family:Manrope,sans-serif;font-size:11.5px;line-height:1.7;color:#B9ACA7">
@@ -1289,6 +1288,7 @@ class Component extends DCLogic {
       ...this.galVals(stack),
       ...this.anVals(stack, small),
       mapsUrl: 'https://www.google.com/maps?cid=3063994899347616185',
+      telHref: 'tel:+' + String(this.props.whatsappNumber ?? '5511936235373').replace(/\D/g, ''),
       waDisplay: (() => { const d = String(this.props.whatsappNumber ?? '5511936235373').replace(/\D/g, '').replace(/^55/, ''); return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d; })(),
       year: new Date().getFullYear(),
       ctCols: stack ? 'minmax(0,1fr)' : 'minmax(0,7fr) minmax(0,5fr)',
@@ -1314,8 +1314,8 @@ class Component extends DCLogic {
       }),
       faqCols: stack ? 'minmax(0,1fr)' : 'minmax(0,4fr) minmax(0,7fr)',
       faqHeadPos: stack ? 'relative' : 'sticky', faqHeadTop: stack ? 'auto' : '120px',
-      faqRowCols: small ? '28px minmax(0,1fr) 40px' : '48px minmax(0,1fr) 40px',
-      faqIndent: small ? '44px' : '64px',
+      faqRowCols: 'minmax(0,1fr) 40px',
+      faqIndent: '0',
       ...(() => {
         const half = TESTIMONIALS.length / 2;
         // Each row is rendered twice so the CSS marquee (translateX -50%) loops seamlessly
