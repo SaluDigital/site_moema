@@ -3,10 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KLHLT2SW');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBF0WV0X6G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HBF0WV0X6G');
+</script>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <script src="./support.js"></script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KLHLT2SW"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <x-dc>
 <helmet>
 <title>Ateliê Moema Odontologia — Odontologia especializada em Moema, São Paulo</title>
@@ -141,7 +161,7 @@ a:hover{color:#352D2D}
       </div>
 
       <div style="margin-top:clamp(32px,4vw,52px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;animation:amRise 1s cubic-bezier(.2,.7,.1,1) 1.05s both">
-        <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ ctaIn }}" onMouseLeave="{{ ctaOut }}" onFocus="{{ ctaIn }}" onBlur="{{ ctaOut }}" style="display:inline-flex;align-items:center;justify-content:space-between;gap:22px;height:58px;padding:0 10px 0 30px;width:{{ ctaW }};background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff">
+        <a class="sellbot-wpp-open" href="{{ waHero }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ ctaIn }}" onMouseLeave="{{ ctaOut }}" onFocus="{{ ctaIn }}" onBlur="{{ ctaOut }}" style="display:inline-flex;align-items:center;justify-content:space-between;gap:22px;height:58px;padding:0 10px 0 30px;width:{{ ctaW }};background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff">
           AGENDE SUA AVALIAÇÃO
           <span aria-hidden="true" style="position:relative;width:38px;height:38px;overflow:hidden;background:rgba(255,255,255,.14);border-radius:1px;flex-shrink:0">
             <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:{{ arrowA }};transition:transform .55s cubic-bezier(.7,0,.2,1)"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14.5M10.5 1l4 4-4 4" stroke="#fff" stroke-width="1.2"></path></svg></span>
@@ -285,7 +305,7 @@ a:hover{color:#352D2D}
             <span style="font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;color:#A2646A">{{ activeT.num }} <span style="color:#8A7E7B">/ {{ tTotal }}</span></span>
             <h3 style="margin:0;font-family:'Dancing Script',cursive;font-weight:400;font-size:clamp(28px,2.4vw,36px);line-height:1.1;color:#352D2D">{{ activeT.name }}</h3>
             <p style="margin:0;max-width:44ch;font-family:Manrope,sans-serif;font-size:15px;line-height:1.75;color:#5E5350;text-wrap:pretty">{{ activeT.desc }}</p>
-            <a href="{{ activeT.href }}" target="{{ activeT.target }}" rel="noopener noreferrer" onClick="{{ activeT.onCta }}" style="align-self:flex-start;margin-top:10px;display:inline-flex;align-items:center;gap:14px;padding-bottom:8px;border-bottom:1px solid #352D2D;font-family:Manrope,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.2em;color:#352D2D;transition:color .35s ease,border-color .35s ease" style-hover="color:#A2646A;border-color:#A2646A">{{ activeT.cta }}<svg aria-hidden="true" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"></path></svg></a>
+            <a class="{{ activeT.wppClass }}" href="{{ activeT.href }}" target="{{ activeT.target }}" rel="noopener noreferrer" onClick="{{ activeT.onCta }}" style="align-self:flex-start;margin-top:10px;display:inline-flex;align-items:center;gap:14px;padding-bottom:8px;border-bottom:1px solid #352D2D;font-family:Manrope,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.2em;color:#352D2D;transition:color .35s ease,border-color .35s ease" style-hover="color:#A2646A;border-color:#A2646A">{{ activeT.cta }}<svg aria-hidden="true" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"></path></svg></a>
           </div>
         </aside>
       </div>
@@ -297,7 +317,7 @@ a:hover{color:#352D2D}
           <li data-rv="{{ t.key }}" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px 14px;padding:28px 0 30px;border-top:1px solid rgba(106,91,88,.2);animation:amRise linear both;animation-timeline:view();animation-range:entry 0% entry 45%">
             <h3 style="margin:0;font-family:'Dancing Script',cursive;font-weight:400;font-size:clamp(28px,7.4vw,34px);line-height:1.1;color:#352D2D">{{ t.name }}</h3>
             <p style="margin:0;font-family:Manrope,sans-serif;font-size:15px;line-height:1.7;color:#5E5350;text-wrap:pretty">{{ t.desc }}</p>
-            <a href="{{ t.href }}" target="{{ t.target }}" rel="noopener noreferrer" onClick="{{ t.onCta }}" style="justify-self:start;margin-top:8px;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;color:#352D2D;border-bottom:1px solid rgba(53,45,45,.5)">{{ t.ctaShort }}<svg aria-hidden="true" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="#A2646A" stroke-width="1.2"></path></svg></a>
+            <a class="{{ t.wppClass }}" href="{{ t.href }}" target="{{ t.target }}" rel="noopener noreferrer" onClick="{{ t.onCta }}" style="justify-self:start;margin-top:8px;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;color:#352D2D;border-bottom:1px solid rgba(53,45,45,.5)">{{ t.ctaShort }}<svg aria-hidden="true" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="#A2646A" stroke-width="1.2"></path></svg></a>
           </li>
         </sc-for>
       </ul>
@@ -369,7 +389,7 @@ a:hover{color:#352D2D}
             </li>
           </sc-for>
         </ul>
-        <a href="{{ waInv }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ cta5In }}" onMouseLeave="{{ cta5Out }}" onFocus="{{ cta5In }}" onBlur="{{ cta5Out }}" style="margin-top:clamp(32px,3.6vw,48px);display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:58px;padding:10px 10px 10px 30px;width:{{ ctaW }};background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;line-height:1.5;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff">
+        <a class="sellbot-wpp-open" href="{{ waInv }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ cta5In }}" onMouseLeave="{{ cta5Out }}" onFocus="{{ cta5In }}" onBlur="{{ cta5Out }}" style="margin-top:clamp(32px,3.6vw,48px);display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:58px;padding:10px 10px 10px 30px;width:{{ ctaW }};background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;line-height:1.5;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff">
           CONHEÇA O TRATAMENTO COM INVISALIGN®
           <span aria-hidden="true" style="position:relative;width:38px;height:38px;overflow:hidden;background:rgba(255,255,255,.14);border-radius:1px;flex-shrink:0">
             <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:{{ arrow5A }};transition:transform .55s cubic-bezier(.7,0,.2,1)"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14.5M10.5 1l4 4-4 4" stroke="#fff" stroke-width="1.2"></path></svg></span>
@@ -409,7 +429,7 @@ a:hover{color:#352D2D}
       </div>
 
       <div style="margin-top:clamp(36px,4vw,56px);display:flex;justify-content:center">
-        <a href="{{ waInv }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 36px;background:#352D2D;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;text-decoration:none;transition:background-color .45s ease" style-hover="background-color:#A2646A;color:#fff">AGENDE SUA AVALIAÇÃO</a>
+        <a class="sellbot-wpp-open" href="{{ waInv }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 36px;background:#352D2D;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;text-decoration:none;transition:background-color .45s ease" style-hover="background-color:#A2646A;color:#fff">AGENDE SUA AVALIAÇÃO</a>
       </div>
     </div>
   </div>
@@ -449,7 +469,7 @@ a:hover{color:#352D2D}
           </div>
         </sc-for>
       </dl>
-      <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ cta6In }}" onMouseLeave="{{ cta6Out }}" onFocus="{{ cta6In }}" onBlur="{{ cta6Out }}" style="margin-top:clamp(32px,3.6vw,48px);display:inline-flex;align-items:center;justify-content:space-between;gap:22px;height:58px;padding:0 10px 0 30px;width:{{ ctaW }};background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff">
+      <a class="sellbot-wpp-open" href="{{ waHero }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ cta6In }}" onMouseLeave="{{ cta6Out }}" onFocus="{{ cta6In }}" onBlur="{{ cta6Out }}" style="margin-top:clamp(32px,3.6vw,48px);display:inline-flex;align-items:center;justify-content:space-between;gap:22px;height:58px;padding:0 10px 0 30px;width:{{ ctaW }};background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff">
         AGENDE SUA AVALIAÇÃO
         <span aria-hidden="true" style="position:relative;width:38px;height:38px;overflow:hidden;background:rgba(255,255,255,.14);border-radius:1px;flex-shrink:0">
           <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:{{ arrow6A }};transition:transform .55s cubic-bezier(.7,0,.2,1)"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14.5M10.5 1l4 4-4 4" stroke="#fff" stroke-width="1.2"></path></svg></span>
@@ -523,7 +543,7 @@ a:hover{color:#352D2D}
 
     <div style="margin-top:clamp(56px,6vw,88px);padding-top:32px;border-top:1px solid rgba(106,91,88,.2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px">
       <p style="margin:0;max-width:560px;font-family:Manrope,sans-serif;font-size:12.5px;line-height:1.7;color:#7A6E6B">Imagens clínicas exibidas somente após fornecimento e autorização da clínica e dos pacientes. Cada tratamento depende de avaliação individual.</p>
-      <a href="{{ waCasos }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ cta7In }}" onMouseLeave="{{ cta7Out }}" onFocus="{{ cta7In }}" onBlur="{{ cta7Out }}" style="display:inline-flex;align-items:center;justify-content:space-between;gap:22px;height:58px;padding:0 10px 0 30px;width:{{ ctaW }};background:#352D2D;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#A2646A;color:#fff">
+      <a class="sellbot-wpp-open" href="{{ waCasos }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ cta7In }}" onMouseLeave="{{ cta7Out }}" onFocus="{{ cta7In }}" onBlur="{{ cta7Out }}" style="display:inline-flex;align-items:center;justify-content:space-between;gap:22px;height:58px;padding:0 10px 0 30px;width:{{ ctaW }};background:#352D2D;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#A2646A;color:#fff">
         CONVERSE COM NOSSA EQUIPE
         <span aria-hidden="true" style="position:relative;width:38px;height:38px;overflow:hidden;background:rgba(255,255,255,.12);border-radius:1px;flex-shrink:0">
           <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:{{ arrow7A }};transition:transform .55s cubic-bezier(.7,0,.2,1)"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14.5M10.5 1l4 4-4 4" stroke="#fff" stroke-width="1.2"></path></svg></span>
@@ -699,7 +719,7 @@ a:hover{color:#352D2D}
         <span style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block;animation:amLine linear both;animation-timeline:view();animation-range:entry 5% entry 55%">com atenção</span></span>
         <span style="display:block;overflow:hidden;padding-bottom:.08em"><span style="display:block;animation:amLine linear both;animation-timeline:view();animation-range:entry 5% entry 55%">e <em style="font-style:italic;color:#A2646A">clareza.</em></span></span>
       </h2>
-      <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" style="margin-top:clamp(28px,3vw,40px);display:inline-flex;align-items:center;gap:14px;padding-bottom:8px;border-bottom:1px solid #352D2D;font-family:Manrope,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.2em;color:#352D2D;transition:color .35s ease,border-color .35s ease" style-hover="color:#A2646A;border-color:#A2646A">FALE COM NOSSA EQUIPE<svg aria-hidden="true" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"></path></svg></a>
+      <a class="sellbot-wpp-open" href="{{ waHero }}" target="_blank" rel="noopener noreferrer" style="margin-top:clamp(28px,3vw,40px);display:inline-flex;align-items:center;gap:14px;padding-bottom:8px;border-bottom:1px solid #352D2D;font-family:Manrope,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.2em;color:#352D2D;transition:color .35s ease,border-color .35s ease" style-hover="color:#A2646A;border-color:#A2646A">FALE COM NOSSA EQUIPE<svg aria-hidden="true" width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"></path></svg></a>
     </div>
 
     <div style="border-top:1px solid rgba(106,91,88,.22)">
@@ -745,7 +765,7 @@ a:hover{color:#352D2D}
       <span style="display:block;overflow:hidden;padding-bottom:.08em"><span style="display:block;animation:amLine linear both;animation-timeline:view();animation-range:entry 5% entry 50%"><em style="font-style:italic;color:#6E363D">individualizada.</em></span></span>
     </h2>
     <p style="margin:clamp(28px,3vw,44px) 0 0;max-width:520px;font-family:Manrope,sans-serif;font-size:16px;line-height:1.75;color:#352D2D;text-wrap:pretty;animation:amRise linear both;animation-timeline:view();animation-range:entry 0% entry 45%">Cada sorriso possui necessidades diferentes. Converse com a equipe do Ateliê Moema para entender as possibilidades de tratamento para o seu caso.</p>
-    <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ cta11In }}" onMouseLeave="{{ cta11Out }}" onFocus="{{ cta11In }}" onBlur="{{ cta11Out }}" style="margin-top:clamp(36px,4vw,56px);display:inline-flex;align-items:center;justify-content:space-between;gap:26px;height:64px;padding:0 12px 0 34px;width:{{ ctaW }};background:#352D2D;color:#FAF6F3;border-radius:2px;font-family:Manrope,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease,color .45s ease;animation:amRise linear both;animation-timeline:view();animation-range:entry 0% entry 45%" style-hover="background-color:#FAF6F3;color:#352D2D">
+    <a class="sellbot-wpp-open" href="{{ waHero }}" target="_blank" rel="noopener noreferrer" onMouseEnter="{{ cta11In }}" onMouseLeave="{{ cta11Out }}" onFocus="{{ cta11In }}" onBlur="{{ cta11Out }}" style="margin-top:clamp(36px,4vw,56px);display:inline-flex;align-items:center;justify-content:space-between;gap:26px;height:64px;padding:0 12px 0 34px;width:{{ ctaW }};background:#352D2D;color:#FAF6F3;border-radius:2px;font-family:Manrope,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease,color .45s ease;animation:amRise linear both;animation-timeline:view();animation-range:entry 0% entry 45%" style-hover="background-color:#FAF6F3;color:#352D2D">
       AGENDAR MINHA AVALIAÇÃO
       <span aria-hidden="true" style="position:relative;width:42px;height:42px;overflow:hidden;background:#D99B9D;border-radius:1px;flex-shrink:0">
         <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:{{ arrow11A }};transition:transform .55s cubic-bezier(.7,0,.2,1)"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14.5M10.5 1l4 4-4 4" stroke="#352D2D" stroke-width="1.2"></path></svg></span>
@@ -787,7 +807,7 @@ a:hover{color:#352D2D}
         </li>
       </ul>
     <div style="margin-top:clamp(40px,4.4vw,64px);display:flex;justify-content:center">
-      <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:space-between;gap:26px;height:62px;padding:0 10px 0 32px;background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff">AGENDE SUA CONSULTA<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;background:rgba(255,255,255,.16);border-radius:1px"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14.5M10.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"></path></svg></span></a>
+      <a class="sellbot-wpp-open" href="{{ waHero }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:space-between;gap:26px;height:62px;padding:0 10px 0 32px;background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff">AGENDE SUA CONSULTA<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:42px;height:42px;background:rgba(255,255,255,.16);border-radius:1px"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14.5M10.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.2"></path></svg></span></a>
     </div>
   </div>
 </section>
@@ -851,7 +871,7 @@ a:hover{color:#352D2D}
           <p style="margin:10px 0 0;font-family:Manrope,sans-serif;font-size:13px;line-height:1.6;color:#6A5B58">Currículos recebidos exclusivamente por e-mail.</p>
         </div>
       </div>
-      <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" style="margin-top:clamp(24px,2.6vw,36px);display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px;background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg>CHAMAR NO WHATSAPP</a>
+      <a class="sellbot-wpp-open" href="{{ waHero }}" target="_blank" rel="noopener noreferrer" style="margin-top:clamp(24px,2.6vw,36px);display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 30px;background:#A2646A;color:#fff;border-radius:2px;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;transition:background-color .45s ease" style-hover="background-color:#352D2D;color:#fff"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg>CHAMAR NO WHATSAPP</a>
     </div>
 
     <div style="position:relative;min-height:{{ ctMapMinH }};background:#EAE0DA;overflow:hidden;animation:amFade linear both;animation-timeline:view();animation-range:entry 0% entry 40%">
@@ -891,7 +911,7 @@ a:hover{color:#352D2D}
 </footer>
 
 <sc-if value="{{ waFloat }}" hint-placeholder-val="{{ false }}">
-  <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp (abre em nova aba)" class="wa-float">
+  <a href="{{ waHero }}" target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp (abre em nova aba)" class="wa-float sellbot-wpp-open">
     <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg>
   </a>
 </sc-if>
@@ -1265,7 +1285,7 @@ class Component extends DCLogic {
         select: () => { if (this.state.activeT !== i) this.setState({ activeT: i }); },
         cta: isInv ? 'CONHEÇA O TRATAMENTO COM INVISALIGN®' : 'SAIBA MAIS SOBRE O TRATAMENTO',
         ctaShort: isInv ? 'CONHEÇA O TRATAMENTO' : 'SAIBA MAIS',
-        href: anchorEl ? '#' + t.anchor : this.wa(t.id), target: anchorEl ? '_self' : '_blank',
+        href: anchorEl ? '#' + t.anchor : this.wa(t.id), target: anchorEl ? '_self' : '_blank', wppClass: anchorEl ? '' : 'sellbot-wpp-open',
         onCta: anchorEl ? e => this.go(t.anchor, e) : undefined
       };
     });
@@ -1417,6 +1437,18 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script src="https://plugin.sellbot.tech/assets/js/sellbot_plugin.min.js"></script>
+<script>
+// Os botões são montados depois do carregamento; abre o Sellbot também neles.
+// Se o widget não estiver disponível, o link do WhatsApp funciona normalmente.
+window.addEventListener('click', function (e) {
+  if (e.defaultPrevented || !e.target.closest || !e.target.closest('.sellbot-wpp-open')) return;
+  var btn = document.querySelector('#sellbot-wpp-btn');
+  if (!btn) return;
+  e.preventDefault();
+  btn.click();
+});
 </script>
 </body>
 </html>
