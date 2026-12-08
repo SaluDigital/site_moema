@@ -917,7 +917,7 @@ a:hover{color:#352D2D}
 </sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;heroImage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;assets/hero-principal.webp.jpg&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fotografia&quot;},&quot;heroImagePosition&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;50% 30%&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Fotografia&quot;},&quot;showBadge&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Composição&quot;},&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5511936235373&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conversão&quot;}}">
-const NAV = [['inicio','Início'],['atelie','O Ateliê'],['tratamentos','Tratamentos'],['tecnologia','Tecnologia'],['invisalign','Invisalign®'],['resultados','Resultados'],['contato','Contato'],['blog','Blog',null]];
+const NAV = [['inicio','Início'],['atelie','O Ateliê'],['tratamentos','Tratamentos'],['tecnologia','Tecnologia'],['invisalign','Invisalign®'],['resultados','Resultados'],['contato','Contato'],['blog','Blog','https://dentista.ateliemoemaodontologia.com.br/']];
 const PILLARS = [
   ['Cuidado individualizado', 'Cada paciente é recebido com atenção às suas necessidades, expectativas e características.'],
   ['Tecnologia e planejamento', 'Ferramentas digitais auxiliam na avaliação e na definição das possibilidades de tratamento.'],
@@ -1251,11 +1251,11 @@ class Component extends DCLogic {
     const nav = NAV.map(([id, label, url], i) => {
       const on = active === id, hv = hoverNav === i;
       return {
-        id, label, href: id === 'blog' ? '#' : url || '#' + id, target: url ? '_blank' : '_self', rel: url ? 'noopener noreferrer' : undefined, num: String(i + 1).padStart(2, '0'),
+        id, label, href: url || '#' + id, target: url ? '_blank' : '_self', rel: url ? 'noopener noreferrer' : undefined, num: String(i + 1).padStart(2, '0'),
         current: on ? 'location' : undefined,
         color: on || hv ? '#352D2D' : '#675C59',
         lineT: on || hv ? 'scaleX(1)' : 'scaleX(0)', lineO: hv || on ? 'left' : 'right',
-        onClick: id === 'blog' ? e => e.preventDefault() : url ? undefined : e => this.go(id, e),
+        onClick: url ? undefined : e => this.go(id, e),
         onEnter: () => this.setState({ hoverNav: i }), onLeave: () => this.setState({ hoverNav: -1 }),
         mOpacity: menu ? 1 : 0, mT: menu ? 'none' : 'translateY(18px)',
         mDelay: menu ? (0.12 + i * 0.05).toFixed(2) + 's' : '0s',
