@@ -1251,7 +1251,7 @@ class Component extends DCLogic {
     const nav = NAV.map(([id, label, url], i) => {
       const on = active === id, hv = hoverNav === i;
       return {
-        id, label, href: url || '#' + id, target: url ? '_blank' : '_self', rel: url ? 'noopener noreferrer' : undefined, num: String(i + 1).padStart(2, '0'),
+        id, label, href: url || '#' + id, target: '_self', num: String(i + 1).padStart(2, '0'),
         current: on ? 'location' : undefined,
         color: on || hv ? '#352D2D' : '#675C59',
         lineT: on || hv ? 'scaleX(1)' : 'scaleX(0)', lineO: hv || on ? 'left' : 'right',
